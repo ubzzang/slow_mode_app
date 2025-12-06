@@ -1,0 +1,35 @@
+.cut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 🔥 2fr → 1fr 로 수정 */
+  gap: 10px;
+}
+
+.cut-grid > div {
+  background-color: #CDE977;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cut-grid img {
+  width: 80%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto;
+}
+
+.category-tag {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.category-tag.body { background: #9ED5FF; }
+.category-tag.food { background: #FFCD8A; }
+.category-tag.mind { background: #FEB7D9; }
+.category-tag.life { background: #C1E089; }

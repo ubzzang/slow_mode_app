@@ -1,0 +1,19 @@
+@import './styles/reset.css';
+@import './styles/fonts.css';
+:root {
+  --main-color: #0090F4;
+  --body-color: #FA7A4D;
+  --food-color:#6DAD93;
+  --mind-color:#F2EE68;
+  --life-color:#F0C4DD;
+  --achievement01 : #BCE2FF;
+  --achievement02 : #06BAD9;
+  --achievement03 : #0090F4;
+  --achievement04 : #FF4949;
+}
+.container{padding-top: 150px; padding-bottom: 100px; min-height: 100vh; background: #E6F7FF;}
+.category-tag{display: inline-block; padding: 4px 12px; font-size: 12px; border-radius: 4px;}
+.category-tag.body{background: var(--body-color);}
+.category-tag.food{background: var(--food-color);}
+.category-tag.life{background: var(--life-color);}
+.category-tag.mind{background: var(--mind-color);}

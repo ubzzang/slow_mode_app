@@ -1,0 +1,37 @@
+.task-card input[type="checkbox"]{
+        display: none;
+      }
+.task-card input[type="checkbox"] + label{
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        border:1px solid none;
+        position: absolute;
+        top: 0; left: 0;
+      }
+.task-card input[type="checkbox"]:checked + label::after{
+        content: "";
+        font-size: 25px;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        position: absolute;
+        left: 0;
+        top:0;
+        border:2px solid #333;     border-radius: 0; box-sizing: 2px 2px #333;
+      }
+
+.task-card-list{display: flex; gap: 10px; flex-wrap: wrap; padding: 20px; border: 2px solid #000; border-radius: 0;
+background: #FFCC7F; box-shadow: 4px 4px #E29C32;}
+.task-card-list .task-card{width: calc((100% - 30px) / 4); border-radius: 0;padding: 30px; position: relative;
+background: #fff;}
+.task-card-list .task-card.completed::after{
+  content:""; width: 100%; height: 100%; background: rgba(0,0,0,.5); position: absolute; top: 0; left: 0; display: block;
+  border-radius: 0; background-image: url("/img/done.png"); background-size :30% auto; background-position: center; background-repeat: no-repeat;
+}
+.task-card .info{display: flex; justify-content: space-between; align-items: center;}
+.task-card .info .stars{display: flex; gap: 4px;}
+.task-card .info .star-img{width: 16px; height: 16px;}
+.task-card .img{margin:16px 0;}
+.task-card .img img{max-width: 80px; display: block; margin: 0 auto;}
+.task-card .title{font-size: 16px; text-align: center; word-break: keep-all;}
