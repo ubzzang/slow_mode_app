@@ -1,0 +1,333 @@
+.monthly-container {
+  position: relative;
+  padding-top: 180px;
+}
+
+.monthly-container::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 600px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #000;
+  z-index: 0;
+  border-radius: 0 0 300px 300px;
+  background: linear-gradient(180deg, #FEF8CE 0%, #FEF8CE 100%);
+}
+
+.monthly-stats-box {
+  overflow: hidden;
+}
+
+.monthly-stats-box .top {
+  font-size: 40px;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+
+.monthly-stats-box .top .avg-info {
+  color: var(--main-color);
+}
+
+.monthly-stats-box .subTit {
+  font-size: 18px;
+  font-family: 'Pretendard';
+  color: #343752;
+  margin-bottom: 50px;
+}
+
+.monthly-stats-box .mainTit {
+  z-index: 2;
+  position: relative;
+}
+
+.monthly-stats-box .mainTit .inner {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  justify-content: center;
+  position: relative;
+}
+
+.monthly-stats-box .mainTit img {
+  max-width: 250px;
+}
+
+.monthly-stats-box .mainTit h1 {
+  font-size: 40px;
+}
+
+.monthly-stats-box .mainTit h1 span {
+  color: var(--main-color);
+  font-size: 50px;
+}
+
+.monthly-stats-box .mainTit button {
+  position: absolute;
+  top: 50%;
+  background: none;
+  border: none;
+  transform: translateY(-50%);
+}
+
+.monthly-stats-box .mainTit button img {
+  max-width: 70px;
+}
+
+.monthly-stats-box .mainTit .preMonth {
+  left: 0;
+}
+
+.monthly-stats-box .mainTit .nextMonth {
+  right: 0;
+}
+
+
+.monthly-stats-box .calendar-box {
+  z-index: 1;
+  position: relative;
+}
+
+.category-donut-section {
+  padding: 70px 0;
+  position: relative;
+}
+
+.category-donut-section:before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 500px 500px 0 0;
+  position: absolute;
+}
+
+.category-donut-section .con {
+  display: flex;
+  gap: 20px;
+}
+
+.category-donut-section h2 {
+  font-size: 30px;
+  padding-left: 80px;
+  background: url(/img/sub/stat.png) no-repeat left center / 60px auto;
+  line-height: 100px;
+}
+
+.calendar-section h1 {
+  font-size: 60px;
+  text-align: center;
+}
+
+.calendar-section h1 span {
+  font-weight: 600;
+  color: var(--main-color);
+}
+
+.calendar-section .tit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 29px;
+  z-index: 1;
+  position: relative;
+}
+
+.calendar-section .tit .img img {
+  max-width: 200px;
+}
+
+.calendar-section .con {
+  display: flex;
+  gap: 30px;
+  background: #FFCC7F;
+  align-items: center;
+  padding: 30px;
+  border-radius: 24px;
+  margin-top: -30px;
+}
+
+.calendar-section .calendar-box {
+  width: 50%;
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.calendar-section .summation-box {
+  width: calc(50% - 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calendar-section .summation-box>div:not(.tit) {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.calendar-section .summation-box>div:not(.tit) span {
+  font-size: 18px;
+}
+
+.calendar-section .summation-box>div:not(.tit) p {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+.calendar-section .colorBox {
+  background: #fff;
+  padding: 0 50px 30px;
+  margin-top: 20px;
+}
+
+.calendar-section .colorBox ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+}
+
+.calendar-section .colorBox ul li {
+  width: calc(100% / 5);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* 범례 공통 */
+.calendar-section .colorBox ul li>div {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+/* 미수행 (null) */
+.calendar-section .colorBox ul li>div.miss {
+  background-color: var(--achievement-miss);
+}
+
+/* 0~29 */
+.calendar-section .colorBox ul li>div.low {
+  background-color: var(--achievement-low);
+}
+
+/* 30~49 */
+.calendar-section .colorBox ul li>div.mid-low {
+  background-color: var(--achievement-mid-low);
+}
+
+/* 50~74 */
+.calendar-section .colorBox ul li>div.mid {
+  background-color: var(--achievement-mid);
+}
+
+/* 75~99 */
+.calendar-section .colorBox ul li>div.high {
+  background-color: var(--achievement-high);
+}
+
+/* 100점 */
+.calendar-section .colorBox ul li>div.perfect {
+  background-color: var(--achievement-perfect);
+}
+
+.calendar-section .colorBox ul li>span {
+  font-size: 14px;
+}
+
+.top3-box {
+  padding: 80px 0;
+}
+
+.top3-box h2 {
+  font-size: 30px;
+  padding-left: 80px;
+  background: url(/img/sub/crown.png) no-repeat left center;
+  line-height: 100px;
+}
+
+.top3-box h2 span {
+  color: #F25F5F;
+}
+
+.top3-list {
+  display: flex;
+  gap: 20px;
+}
+
+.top3-itm {
+  width: calc((100% - 40px) / 3);
+  display: flex;
+  padding: 30px;
+  border-radius: 20px;
+  gap: 30px;
+}
+
+.top3-itm:nth-child(1) {
+  background: #0090F4;
+  color: #fff;
+}
+
+.top3-itm:nth-child(2) {
+  background: #06BAD9;
+  color: #fff;
+}
+
+.top3-itm:nth-child(3) {
+  background: #CEF0FB;
+}
+
+.top3-itm .img img {
+  max-width: 100px;
+}
+
+.top3-itm .txt {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  width: calc(100% - 100px - 30px);
+}
+
+.top3-itm .title {
+  font-size: 18px;
+}
+
+.top3-itm .count {
+  text-align: right;
+  font-size: 50px;
+}
+
+.top3-itm .count span {
+  font-size: 70px;
+}
+
+.task-card-section {
+  padding: 50px 0;
+}
+
+.task-card-section h2 {
+  font-size: 30px;
+  padding-left: 80px;
+  background: url(/img/sub/foot.png) no-repeat left center / 70px auto;
+  line-height: 100px;
+}
+
+.monthly-container .no-data {
+  font-size: 20px;
+  border: 1px solid #ddd;
+  text-align: center;
+  padding: 30px 0;
+  width: 100%;
+  background-color: #ddd;
+  border-radius: 12px;
+}

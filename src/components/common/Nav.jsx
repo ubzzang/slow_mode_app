@@ -1,15 +1,16 @@
-import { Navigate, NavLink } from "react-router-dom";
+import { Navigate, NavLink, useNavigate } from "react-router-dom";
 import useUserStore from "../../store/useUserStore";
 import './Nav.css'
 import logo from '../../assets/logo.svg'
 
 function Nav(){
+  const navigate = useNavigate(); 
   const currentUser = useUserStore((state) => state.user);
   const logout = () => {
     const clearCurrentUser = useUserStore.getState().clearCurrentUser;
     clearCurrentUser();
     setTimeout(() => {
-      Navigate("/login")
+      navigate("/login");
     },100);
   } 
   return(
@@ -29,6 +30,11 @@ function Nav(){
             <li>
               <NavLink to="/monthStatistics">월간 통계</NavLink>
             </li>
+            {currentUser?.role === "ADMIN" && (
+                <li>
+                  <NavLink to="/admin">관리자 페이지</NavLink>
+                </li>
+              )}
           </ul>
         </div>
         <div className="hd-right">
@@ -45,7 +51,7 @@ function Nav(){
           {currentUser && (
             <ul className="afterLogin">
               <li>
-                <a href="#" className="loginInfo">반가워요, <span>{currentUser.name}</span>님!</a>
+                <a href="/myPage" className="loginInfo">반가워요, <span>{currentUser.name}</span>님!</a>
               </li>
               <li>
                 <a href="#" className='logoutBtn' onClick={logout} >로그아웃</a>

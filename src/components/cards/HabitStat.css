@@ -1,0 +1,24 @@
+
+.taskSwiper .swiper-slide{width: 400px;}
+.task-card-section .swiper{overflow: visible;}
+.habit-stat-card {
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+   width: 100%;
+   border: 1px solid #ddd;
+}
+.habit-stat-card .bar {
+  height: 100%;
+  background: #4A90E2;
+  border-radius: 0;
+}
+
+.habit-stat-header{display: flex; gap: 50px; align-items: center;}
+.habit-stat-header > div{width: calc(100% - 50px - 80px);}
+.habit-stat-header h3{font-size: 18px; margin-bottom: 14px; margin-top: 12px;}
+.habit-stat-header img{max-width: 80px;}
+.habit-stat-header .bar-graph{display: flex; align-items: center; gap: 20px;}
+.habit-stat-header .bar-full{width:calc(100% - 70px); background-color: #000; height: 20px; border-radius: 4px; overflow: hidden;}
+.habit-stat-header .bar-graph > span{font-size: 22px; color: var(--main-color); width: 50px;text-align: right;}
+.habit-stat-header .category-tag{margin-bottom: 8px;}

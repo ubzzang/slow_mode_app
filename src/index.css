@@ -1,19 +1,53 @@
 @import './styles/reset.css';
 @import './styles/fonts.css';
+
 :root {
   --main-color: #0090F4;
   --body-color: #FA7A4D;
-  --food-color:#6DAD93;
-  --mind-color:#F2EE68;
-  --life-color:#F0C4DD;
-  --achievement01 : #BCE2FF;
-  --achievement02 : #06BAD9;
-  --achievement03 : #0090F4;
-  --achievement04 : #FF4949;
+  --food-color: #6DAD93;
+  --mind-color: #A589EE;
+  --life-color: #F0C4DD;
+  --achievement-miss: #FF4949;
+  /* 미수행 */
+  --achievement-low: #FFE5B4;
+  /* 0~29 */
+  --achievement-mid-low: #a8d6f8;
+  /* 30~49 */
+  --achievement-mid: #60D7EC;
+  /* 50~74 */
+  --achievement-high: #48baf0ff;
+  /* 75~99 */
+  --achievement-perfect: #397edaff;
+  /* 100점 */
 }
-.container{padding-top: 150px; padding-bottom: 100px; min-height: 100vh; background: #E6F7FF;}
-.category-tag{display: inline-block; padding: 4px 12px; font-size: 12px; border-radius: 4px;}
-.category-tag.body{background: var(--body-color);}
-.category-tag.food{background: var(--food-color);}
-.category-tag.life{background: var(--life-color);}
-.category-tag.mind{background: var(--mind-color);}
+
+.container {
+  padding-top: 150px;
+  padding-bottom: 100px;
+  min-height: 100vh;
+  background: #E6F7FF;
+}
+
+.category-tag {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.category-tag.body {
+  background: var(--body-color);
+}
+
+.category-tag.food {
+  background: var(--food-color);
+}
+
+.category-tag.life {
+  background: var(--life-color);
+}
+
+.category-tag.mind {
+  background: var(--mind-color);
+}

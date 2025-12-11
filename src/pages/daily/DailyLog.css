@@ -9,11 +9,43 @@
 .dailyLog .colorBox ul{display: flex; flex-wrap: wrap; gap: 10px 0;}
 .dailyLog .colorBox ul li{width: 50%; display: flex; gap: 10px;align-items: center;}
 .dailyLog .colorBox ul li > div{width: 20px; height: 20px; border-radius: 0;}
-.dailyLog .colorBox ul li > div.achievement01{background-color: var(--achievement01);}
-.dailyLog .colorBox ul li > div.achievement02{background-color: var(--achievement02);}
-.dailyLog .colorBox ul li > div.achievement03{background-color: var(--achievement03);}
-.dailyLog .colorBox ul li > div.achievement04{border:1px solid #999}
-.dailyLog .colorBox ul li > div.achievement05{background-color: var(--achievement04);}
+/* 공통 스타일 */
+.colorBox ul li > div.legend {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
+/* 미수행 (기록 없음 or value == null) */
+.colorBox ul li > div.legend.miss {
+  background-color: #FF4949; /* 미수행 */
+}
+
+/* 0~29점 */
+.colorBox ul li > div.legend.low {
+  background-color: #FFE5B4;
+}
+
+/* 30~49점 */
+.colorBox ul li > div.legend.mid-low {
+  background-color: #BCE2FF;
+}
+
+/* 50~74점 */
+.colorBox ul li > div.legend.mid {
+  background-color: #60D7EC;
+}
+
+/* 75~99점 */
+.colorBox ul li > div.legend.high {
+  background-color: #59B7F7;
+}
+
+/* 100점 */
+.colorBox ul li > div.legend.perfect {
+  background-color: #0090F4;
+}
+
 .dailyLog .colorBox ul li > span{font-size: 14px;}
 
 .taskBox{width: calc(100% - 300px - 70px);}
@@ -37,12 +69,14 @@ padding: 12px; font-size: 14px; font-family: 'Paperozi'; border-radius: 0; curso
   padding: 12px; font-size: 14px; font-family: 'Paperozi'; border-radius: 0; cursor: pointer; font-weight: 600; display: block; margin-left: auto; margin-right: 0;
 }
 
-
-.reported-box{box-shadow:4px 4px #F86749; padding: 20px; border-radius: 0; margin-top: 30px;
+.reported-box{margin: 50px 0;}
+.reported-box .habit-list{box-shadow:4px 4px #F86749; padding: 20px; border-radius: 0; margin-top: 30px;
 background: #FBB9AC;  border: 2px solid #000; }
-.reported-box h4{font-size: 17px; margin-bottom: 20px; text-align: center;}
+.reported-box h4{font-size: 22px; margin-bottom: 12px;}
 .reported-box .habit-item{ border-radius: 0; border: none; background: #FFE0D9;}
 
+.cut-box-wrap .tit{display: flex; align-items: center;}
+.cut-box-wrap .tit h4{font-size: 22px;}
 .cut-box-wrap{margin-top: 30px;}
 .cut-box{padding: 30px; background: #90DB1F; box-shadow: 4px 4px #77AD25; margin-top: 20px; border: 2px solid #000;}
 

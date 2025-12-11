@@ -21,15 +21,8 @@
   margin: 0 auto;
 }
 
-.category-tag {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 6px;
-  align-self: flex-start;
-}
 
-.category-tag.body { background: #9ED5FF; }
+/* .category-tag.body { background: #9ED5FF; }
 .category-tag.food { background: #FFCD8A; }
 .category-tag.mind { background: #FEB7D9; }
-.category-tag.life { background: #C1E089; }
+.category-tag.life { background: #C1E089; } */

@@ -86,10 +86,14 @@ function Register() {
   };
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setUser((prev) => ({ ...prev, [name]: value }));
-    setUsernameChecked(false); // 아이디 변경 시 중복확인 무효 처리
-  };
+  const { name, value } = e.target;
+
+  setUser((prev) => ({ ...prev, [name]: value }));  
+  if (name === "username") {
+    setUsernameChecked(false);
+  }
+};
+
 
   return (
     <div className="container memberContainer">

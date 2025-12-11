@@ -82,7 +82,7 @@ function Login() {
           </form>
           <div className="noAccount">
             <p>아직 계정이 없으시다면?</p>
-            <Link to="register" className="btn btn-link">계정만들기</Link>
+            <Link to="/register" className="btn btn-link">계정만들기</Link>
           </div>
         </div>
       </div>

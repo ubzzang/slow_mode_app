@@ -1,0 +1,24 @@
+
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.calendar-day {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+  margin: 0 auto;
+  border-radius: 10px;
+  background-color: #e4e4e4;
+}
+
+.calendar-day.checked {
+  background: #4A90E2;
+  color: white;
+  font-weight: bold;
+}
+.calendar-day span{display: none;}

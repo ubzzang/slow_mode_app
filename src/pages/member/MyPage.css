@@ -1,0 +1,126 @@
+/* 마이페이지 전체 컨테이너 */
+.mypage {
+  animation: fadeIn 0.4s ease-in-out;
+  padding-top: 200px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mypage .inner {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 30px;
+  border: 1px solid #5a5a5a;
+  box-shadow: 4px 4px #33346e;
+}
+
+/* 제목 */
+.mypage h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--main-color);
+}
+
+/* 정보 박스 */
+.info-box {
+  background: #f7fbff;
+  border: 1px solid #d9e8f5;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.info-box p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.info-box b {
+  color: #104063;
+}
+
+.info-box .level{font-family: 'RoundedFixedsys'; font-size: 17px;}
+
+/* 버튼 박스 */
+.btn-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 회색 버튼 */
+.gray-btn {
+  flex: 1;
+  background-color: #FEB3EF; box-shadow: 2px 2px #DA6CC4;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: 'Paperozi';
+  
+}
+
+.gray-btn:hover {
+  background: #d4dce4;
+}
+
+/* 빨간 버튼 */
+.red-btn {
+  flex: 1;
+  background: #E94747;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 2px 2px #D52727; color: #fff;
+  font-family: 'Paperozi';
+}
+
+.red-btn:hover {
+  background: #ff5b5b;
+}
+
+/*비밀번호 변경*/
+
+.pw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pw-form input {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #cfd8e3;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.pw-form input:focus {
+  border-color: var(--main-color);
+  box-shadow: 0 0 0 3px rgba(14,166,95,0.15);
+}
+
+.pw-form button {
+  margin-top: 8px;
+  color: white;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  background: var(--main-color);
+  box-shadow: 2px 2px #4f7bda;
+  font-family: 'Paperozi';
+}
+
+.pw-form button:hover {
+  background: #083354;
+}

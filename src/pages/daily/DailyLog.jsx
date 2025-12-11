@@ -13,12 +13,15 @@ import BadHabits from "../../components/cards/BadHabits";
 import html2canvas from "html2canvas";
 import { getCutImages } from "../../utils/scoreToImage";
 import CutImageCard from "../../components/cards/CutImageCard";
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 function DailyLog() {
+  gsap.registerPlugin(ScrollTrigger);
   const today = new Date();
   const year = today.getFullYear();
   const month = today.getMonth() + 1;
-  const day = today.getDay();
+  const day = today.getDate();
   const days = getMonthDays(year, month - 1);
 
   const [showPopup, setShowPopup] = useState(false);
@@ -29,7 +32,6 @@ function DailyLog() {
   const [reportedHabits, setReportedHabits] = useState([]);
   const [todayScore, setTodayScore] = useState(null);
   const [cutImages, setCutImages] = useState(null);
-
 
   const currentUser = useUserStore((state) => state.user);
 
@@ -52,6 +54,12 @@ function DailyLog() {
     getBadHabits().then((res) => setBadHabitList(res.data));
   }, []);
 
+
+  useEffect(() => {
+    if (!currentUser?.id) return;
+    setReportedHabits([]);
+  }, [currentUser?.id]);
+
   useEffect(() => {
     if (!currentUser?.id || badHabitList.length === 0) return;
 
@@ -63,17 +71,17 @@ function DailyLog() {
     }
   }, [badHabitList, currentUser?.id]);
 
-  // habits 변경 → 자동 점수 재계산 + 캘린더 갱신
-  useEffect(() => {
-    if (habits.length === 0) return;
 
-    const todayKey = new Date().toISOString().slice(0, 10);
 
-    dailyScoreService
-      .recalcDay(todayKey)
-      .then(() => refreshCalendar())
-      .catch((err) => console.error(err));
-  }, [habits]);
+  // ⭐ habits 변경 감지 자동 재계산 제거 - reshuffle에서만 처리
+  // useEffect(() => {
+  //   if (habits.length === 0) return;
+  //   const todayKey = new Date().toISOString().slice(0, 10);
+  //   dailyScoreService
+  //     .recalcDay(todayKey)
+  //     .then(() => refreshCalendar())
+  //     .catch((err) => console.error(err));
+  // }, [habits]);
 
   useEffect(() => {
     if (todayScore) {
@@ -86,6 +94,13 @@ function DailyLog() {
       .getMonthlyProgress(year, month)
       .then((res) => setCalendarProgress(res.data))
       .catch((err) => console.error(err));
+  };
+
+  const refreshTodayScore = () => {
+    dailyScoreService.getTodayScore().then((res) => {
+      setTodayScore(res.data);
+      setCutImages(getCutImages(res.data));
+    });
   };
 
   const handleOpenBadPopup = () => {
@@ -107,22 +122,26 @@ function DailyLog() {
       await loadHabits();
       setSelectedIds([]);
 
-      const res = await dailyScoreService.getTodayScore();
-      setTodayScore(res.data);
-      setCutImages(getCutImages(res.data));
+      // ⭐ 점수 갱신
+      refreshTodayScore();
+      refreshCalendar();
 
     } catch (e) {
       console.error(e);
     }
   };
 
-
   const handleReshuffle = async () => {
     try {
+      // ⭐ reshuffle은 백엔드에서 점수 재계산까지 완료
       const res = await reshuffleHabits();
       setHabits(res.data);
       setSelectedIds([]);
-      // recalcDay는 habits 변경 감지 useEffect에서 자동 실행
+
+      // ⭐ UI 갱신
+      refreshTodayScore();
+      refreshCalendar();
+
     } catch (err) {
       console.error(err);
     }
@@ -140,14 +159,11 @@ function DailyLog() {
 
   const dayCount = getDayCount(currentUser?.createTime);
 
-  //이미지 생성
+  // 초기 로드
   useEffect(() => {
-    dailyScoreService.getTodayScore().then((res) => {
-      setTodayScore(res.data);
-      setCutImages(getCutImages(res.data)); // 이미지 자동 생성
-    });
+    refreshTodayScore();
+    refreshCalendar();
   }, []);
-
 
   const handleDownload = () => {
     const element = document.getElementById("cut-wrapper");
@@ -165,6 +181,22 @@ function DailyLog() {
     });
   };
 
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".calBox", {
+      opacity: 0,
+      y: 50,
+      duration: 1.5,
+      ease: "power3.out",
+    });
+    gsap.from(".taskBox", {
+      opacity: 0,
+      y: 50,
+      duration: 1.5,
+      ease: "power3.out",
+    });
+  }, []);
 
   return (
     <div className="container">
@@ -186,15 +218,18 @@ function DailyLog() {
               boxType="black"
               progress={calendarProgress}
               joinDate={currentUser?.createTime}
+              year={year}
+              month={month}
             />
+
             <div className="colorBox">
-              <h2>색상별 분류</h2>
               <ul>
-                <li><div className="achievement04"></div><span>0점</span></li>
-                <li><div className="achievement01"></div><span>30점</span></li>
-                <li><div className="achievement02"></div><span>50점</span></li>
-                <li><div className="achievement03"></div><span>100점</span></li>
-                <li><div className="achievement05"></div><span>0점 이하</span></li>
+                <li><div className="legend miss"></div><span>미수행</span></li>
+                <li><div className="legend low"></div><span>0~29점</span></li>
+                <li><div className="legend mid-low"></div><span>30~49점</span></li>
+                <li><div className="legend mid"></div><span>50~74점</span></li>
+                <li><div className="legend high"></div><span>75~99점</span></li>
+                <li><div className="legend perfect"></div><span>100점</span></li>
               </ul>
             </div>
           </div>
@@ -230,15 +265,18 @@ function DailyLog() {
 
             {reportedHabits.length > 0 && (
               <div className="reported-box">
-                {/* <h4>Today 고속노화</h4> */}
+                <h4>고속노화 목록</h4>
                 <BadHabits habits={reportedHabits} readOnly={true} />
               </div>
             )}
 
             <div className="cut-box-wrap">
-              <button onClick={handleDownload} className="cutBtn">
-                네컷 다운로드
-              </button>
+              <div className="tit">
+                <h4>하루요약</h4>
+                <button onClick={handleDownload} className="cutBtn">
+                  네컷 다운로드
+                </button>
+              </div>
               <div className="cut-box">
                 {cutImages && (
                   <div className="hidden-capture">
@@ -249,7 +287,6 @@ function DailyLog() {
             </div>
           </div>
         </div>
-
       </div>
 
       <BadHabitPopup
@@ -260,6 +297,9 @@ function DailyLog() {
           localStorage.setItem(getBadHabitKey(), JSON.stringify(ids));
           const mapped = badHabitList.filter((h) => ids.includes(h.id));
           setReportedHabits(mapped);
+
+          refreshTodayScore();
+          refreshCalendar();
         }}
       />
     </div>

@@ -1,6 +1,6 @@
-.header{width: 100%;  padding: 20px 12px; position: fixed; z-index: 1;}
+.header{width: 100%;  padding: 20px 12px; position: fixed; z-index: 2;}
 .header .inner{display: flex; align-items: center; justify-content: space-between;
-padding: 14px 20px; border-radius: 0; border:1px solid #ddd; background-color: #fff;}
+padding: 14px 20px; border-radius: 0;  background-color: #fff;}
 .hd-left , .hd-right{display: flex; align-items: center; gap: 10px;}
 .hd-left h1 img{max-width: 120px;}
 .hd-left .nav{margin-left: 30px; display: flex; gap: 30px;}
